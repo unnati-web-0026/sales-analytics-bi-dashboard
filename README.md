@@ -8,10 +8,9 @@ End-to-end sales analytics project built with **Microsoft Excel** (data cleaning
 
 | File | Purpose |
 | :--- | :--- |
-| `sales_Analysis.xlsx` | Raw Superstore transactional dataset (`Sample - Superstore` sheet, 9,994 rows x 21 columns) |
-| `Cleaned_Sales.1.xlsx` | Cleaned Excel workbook (`tbl_CleanedSales`, 9,994 rows x 25 columns) with `Pivot_Regional`, `Pivot_Trends`, and `Pivot_Products` |
-| `Sales_Performance_BI_Dashoboard.pbix` | Power BI Desktop report with Star Schema model, DAX measures, synced slicers, and drill-through page |
-| `Sales_Performance_BI_Dashboard_Step_by_Step_Guide.pdf` | 8-page implementation guide covering the full workflow |
+| `Raw_Data/sales_Analysis.xlsx` | Raw Superstore transactional dataset (`Sample - Superstore` sheet, 9,994 rows x 21 columns) |
+| `Excel_Analysis/Cleaned_Sales.xlsx` | Cleaned Excel workbook (`tbl_CleanedSales`, 9,994 rows x 25 columns) with `Pivot_Regional`, `Pivot_Trends`, and `Pivot_Products` |
+| `Power_BI_Dashboard/Sales_Performance_BI_Dashoboard.pbix` | Power BI Desktop report with Star Schema model, DAX measures, synced slicers, and drill-through page |
 
 ---
 
@@ -32,6 +31,7 @@ End-to-end sales analytics project built with **Microsoft Excel** (data cleaning
 ## Workflow Summary
 
 ### 1. Data Preparation & Exploratory Analysis (Excel)
+* Standardized swapped `MM/DD` vs. `DD/MM` date formats (`9,635` `Order Date` and `9,650` `Ship Date` records corrected) so `Shipping Days` accurately reflects fulfillment lead times.
 * Standardized the raw transactional table into `tbl_CleanedSales` with derived columns: `Cost`, `Profit Margin %`, `Shipping Days`, `Order Year`, and `Order Month`.
 * Built three exploratory Pivot Tables linked via slicers:
   * `Pivot_Regional` — Regional and category revenue/profit breakdown
@@ -55,6 +55,30 @@ End-to-end sales analytics project built with **Microsoft Excel** (data cleaning
 4. **Order Details (Hidden Drill-Through Page):** Accessible via drill-through on `State` or `Sub-Category` with order-level details (`Order ID`, `Order Date`, `Customer Name`, `Product Name`, `Total Revenue`, `Total Profit`, `Avg Discount %`) and a `Back` button.
 
 * **Global Interactivity:** Synced slicers for `Year`, `Region`, `Category`, and `Segment` across report pages, plus a `Reset` bookmark button.
+
+---
+
+## Key Insights
+
+* **Category Performance:** **Technology** leads total profit at `$145,454.95` (`$836,154.03` revenue), followed by **Office Supplies** at `$122,490.80`, while **Furniture** trails at `$18,451.27`.
+* **Discount Impact on Profitability:** Heavy discounting erodes margins—**Tables** (`-$17,725.48` profit, `26.1%` avg discount) and **Bookcases** (`-$3,472.56` profit, `21.1%` avg discount) are the largest loss-making sub-categories, alongside **Supplies** (`-$1,189.10` profit).
+* **Regional Leaders:** **West** drives the highest revenue (`$725,457.82`) and profit (`$108,418.45`), followed by **East** (`$678,781.24` revenue, `$91,522.78` profit), **Central** (`$501,239.89` revenue, `$39,706.36` profit), and **South** (`$391,721.90` revenue, `$46,749.43` profit).
+
+---
+
+## Dashboard Previews
+
+### Executive Overview
+![Executive Overview](Images/Executive%20Overview.png)
+
+### Regional Sales Performance
+![Regional Sales Performance](Images/Regional%20Sales%20Performance.png)
+
+### Profitability & Product Deep Dive
+![Profitability & Product Deep Dive](Images/Profitability%20%26%20Product%20Deep%20Dive.png)
+
+### Order Details (Drill-Through)
+![Order Details](Images/Order%20Details.png)
 
 ---
 
